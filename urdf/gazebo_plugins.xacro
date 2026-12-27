@@ -167,6 +167,13 @@
       </sensor>
     </gazebo>
 
+    <!-- Colours in Gazebo (the URDF colours only work in RViz) -->
+    <gazebo reference="base_link"><material>Gazebo/Blue</material></gazebo>
+    <gazebo reference="left_wheel"><material>Gazebo/Black</material></gazebo>
+    <gazebo reference="right_wheel"><material>Gazebo/Black</material></gazebo>
+    <gazebo reference="lidar_link"><material>Gazebo/DarkGrey</material></gazebo>
+    <gazebo reference="camera_link"><material>Gazebo/Red</material></gazebo>
+
     <!-- Friction for casters (frictionless) -->
     <gazebo reference="front_caster_wheel">
       <mu1>0.0</mu1><mu2>0.0</mu2>

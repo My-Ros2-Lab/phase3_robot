@@ -15,6 +15,27 @@ camera, LiDAR and IMU in a Gazebo house, with sensor fusion (EKF), mapping
 
 *The included map, made by the robot with SLAM.*
 
+![The robot drives to six goals with Nav2](docs/demo.gif)
+
+## Results
+
+All measured in the Gazebo simulation, in one run of 35 m with 12 navigation goals.
+
+| | Wheels only | EKF (wheels + IMU) |
+|---|---|---|
+| Position error at the end | 2.99 m | 0.013 m |
+| Largest position error | 6.33 m | 0.025 m |
+
+![Path of the robot](docs/ekf_path.png)
+
+The robot slips when it turns, so the wheels alone lose the direction. The
+simulated IMU is almost perfect: expect a larger EKF error on a real robot.
+Data: [docs/ekf_run.csv](docs/ekf_run.csv), made with `scripts/ekf_experiment.py`.
+
+YOLOv8n as INT8 was 3.6x smaller and 1.4x faster than float32 on an Intel i5-7300U:
+
+![INT8 against float32](docs/int8.png)
+
 ## 1. Install
 
 You need Ubuntu 22.04 (or WSL2) with
