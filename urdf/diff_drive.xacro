@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+  diff_drive.xacro — left and right drive wheels via a reusable macro
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Parameterised wheel macro -->
+  <xacro:macro name="wheel" params="prefix y_reflect">
+    <link name="${prefix}_wheel">
+      <visual>
+        <!-- Cylinder default axis is Z; rotate -90° around X to make it Y-axis -->
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+        <geometry><cylinder radius="0.1" length="0.05"/></geometry>
+        <material name="black_wheel">
+          <color rgba="0.1 0.1 0.1 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+        <geometry><cylinder radius="0.1" length="0.05"/></geometry>
+      </collision>
+      <inertial>
+        <!-- Same rotation as the visual, so izz is about the wheel axle -->
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+        <mass value="0.5"/>
+        <!-- Cylinder inertia: ixx=iyy=m/12*(3r²+h²), izz=m/2*r² -->
+        <inertia ixx="0.001354" ixy="0.0" ixz="0.0"
+                 iyy="0.001354" iyz="0.0" izz="0.0025"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child  link="${prefix}_wheel"/>
+      <!-- y_reflect = +1 (left) or -1 (right) -->
+      <origin xyz="0.0 ${y_reflect * 0.175} 0.0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.1" friction="0.1"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Instantiate left and right wheels -->
+  <xacro:macro name="diff_drive">
+    <xacro:wheel prefix="left"  y_reflect=" 1"/>
+    <xacro:wheel prefix="right" y_reflect="-1"/>
+  </xacro:macro>
+
+</robot>

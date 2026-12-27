@@ -1,0 +1,9 @@
+# Large files: create them with scripts/prepare_models.py
+models/*
+!models/README.md
+
+build/
+install/
+log/
+__pycache__/
+*.pyc

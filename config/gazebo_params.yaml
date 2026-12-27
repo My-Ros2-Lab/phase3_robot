@@ -1,0 +1,7 @@
+# gazebo_params.yaml — settings for the Gazebo ROS clock
+gazebo:
+  ros__parameters:
+    # How often Gazebo publishes /clock (Hz, default 10). Nodes that use
+    # simulation time cannot run faster than this: with 10, the EKF is stuck
+    # at 10 Hz instead of 30.
+    publish_rate: 100.0

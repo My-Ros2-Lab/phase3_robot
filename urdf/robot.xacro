@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+  robot.xacro — top-level assembler for phase3_robot
+  Includes all sub-xacro files and instantiates each macro.
+-->
+<robot name="phase3_bot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ── Global properties ───────────────────────────────────────── -->
+  <xacro:property name="robot_name" value="phase3_bot"/>
+
+  <!-- ── Include sub-files ───────────────────────────────────────── -->
+  <xacro:include filename="$(find phase3_robot)/urdf/base.xacro"/>
+  <xacro:include filename="$(find phase3_robot)/urdf/diff_drive.xacro"/>
+  <xacro:include filename="$(find phase3_robot)/urdf/camera.xacro"/>
+  <xacro:include filename="$(find phase3_robot)/urdf/lidar.xacro"/>
+  <xacro:include filename="$(find phase3_robot)/urdf/gazebo_plugins.xacro"/>
+
+  <!-- ── Instantiate macros ──────────────────────────────────────── -->
+  <xacro:base/>
+  <xacro:diff_drive/>
+  <xacro:camera_sensor/>
+  <xacro:lidar_sensor/>
+  <xacro:gazebo_plugins/>
+
+</robot>

@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!--
+  camera.xacro — RGB camera mounted at the front of the chassis
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="camera_sensor">
+
+    <!-- Camera housing -->
+    <link name="camera_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><box size="0.05 0.05 0.05"/></geometry>
+        <material name="red_camera">
+          <color rgba="0.8 0.1 0.1 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><box size="0.05 0.05 0.05"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="0.1"/>
+        <inertia ixx="0.0001" ixy="0.0" ixz="0.0"
+                 iyy="0.0001" iyz="0.0" izz="0.0001"/>
+      </inertial>
+    </link>
+
+    <joint name="camera_joint" type="fixed">
+      <parent link="base_link"/>
+      <child  link="camera_link"/>
+      <!-- Front of the chassis, BELOW the lidar scan plane (z = 0.15).
+           At the same height, the lidar sees the camera as an obstacle. -->
+      <origin xyz="0.275 0.0 0.03" rpy="0 0 0"/>
+    </joint>
+
+    <!--
+      Optical frame convention:
+        z → forward (into the scene)
+        x → right
+        y → down
+      This differs from the URDF convention (x forward, z up),
+      so we rotate -90° around X then -90° around Z.
+    -->
+    <link name="camera_optical_link"/>
+    <joint name="camera_optical_joint" type="fixed">
+      <parent link="camera_link"/>
+      <child  link="camera_optical_link"/>
+      <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    </joint>
+
+  </xacro:macro>
+</robot>

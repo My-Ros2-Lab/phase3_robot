@@ -1,0 +1,14 @@
+# Python packages for the AI nodes. Each one is optional: a node whose package
+# is missing still runs, but only publishes empty results.
+#
+# Small CPU-only PyTorch (recommended without an NVIDIA GPU), run this first:
+#   pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+numpy<2             # with NumPy 2, cv_bridge stops working on ROS 2 Humble
+torch               # PyTorch node, YOLO node
+torchvision         # creates the PyTorch and ONNX models
+ultralytics         # YOLO node (licence: AGPL-3.0)
+onnx                # creates the ONNX models
+onnxslim
+onnxruntime         # ONNX node
+tflite-runtime      # TF Lite node

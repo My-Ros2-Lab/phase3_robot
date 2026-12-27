@@ -1,0 +1,4 @@
+# Linux line endings everywhere: scripts with Windows endings do not run
+* text=auto eol=lf
+*.pgm binary
+*.png binary
